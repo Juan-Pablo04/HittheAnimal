@@ -1,3 +1,4 @@
+
 # 🐾 Hit the Animal
 
 Jogo Android (Java + XML) de reflexo: toupeiras surgem em buracos aleatórios e o jogador precisa tocá-las
@@ -19,6 +20,24 @@ Trabalho Final – Desenvolvimento de Aplicações Mobile.
    ponto e o relógio fica vermelho nos últimos 10 segundos.
 6. Ao fim do tempo, um **AlertDialog** mostra a pontuação final e o status do recorde, com as opções
    **Jogar novamente** ou **Menu principal**.
+
+## 🚀 Como executar
+
+**Requisitos**
+
+* Android Studio com SDK Android (minSdk 24, compileSdk 37) e Java 11
+* [Node.js](https://nodejs.org) para o WebService (o app também funciona sem ele, ver *Funcionamento offline*)
+
+**Passo a passo**
+
+1. Abra a pasta do projeto no Android Studio e aguarde o sync do Gradle.
+2. Suba o WebService (opcional, mas necessário para o histórico):
+   ```bash
+   cd server
+   node server.js
+   ```
+3. Confira o `BASE_URL` em `ApiConfig.java` (ver *Configurando o endereço no app*).
+4. Execute o app (**Run ▶**) em um emulador ou celular.
 
 ## ✅ Funcionalidades x requisitos do trabalho
 
@@ -76,7 +95,7 @@ segundo plano (`ExecutorService`); o resultado volta à thread principal para at
 | Campo | Tipo | Descrição |
 |---|---|---|
 | `jogador` | texto | nickname do jogador |
-| `data` | texto | data/hora da partida (ISO-8601, horário local do aparelho) |
+| `data` | texto | data/hora da partida (ISO-8601, horário do relógio do aparelho; no emulador pode diferir do horário real) |
 | `pontuacao` | inteiro | pontos obtidos |
 | `duracao` | inteiro | duração da partida em segundos |
 | `novoRecorde` | booleano | `true` se superou o recorde local daquele aparelho |
@@ -99,7 +118,7 @@ cd server
 node server.js          # sobe em http://localhost:3000
 ```
 
-Os dados ficam em `server/partidas.json`. Teste rápido pelo terminal:
+Os dados ficam em `server/partidas.json`, criado automaticamente na primeira partida e ignorado pelo Git. A porta padrão é `3000` e pode ser alterada com a variável `PORT` (ex.: `PORT=8080 node server.js`). Teste rápido pelo terminal:
 
 ```bash
 curl -X POST http://localhost:3000/partidas \
@@ -119,6 +138,8 @@ Edite `BASE_URL` em `app/src/main/java/com/example/guesstheanimal/ApiConfig.java
 | Celular físico na mesma rede Wi-Fi do PC | `http://IP_DO_PC:3000` (ex.: `http://192.168.0.15:3000`) |
 | Servidor publicado na internet | `https://seu-endereco` |
 
+> Em celular físico, o PC e o aparelho precisam estar na mesma rede e o firewall deve liberar a porta `3000`.
+>
 > O app usa `android:usesCleartextTraffic="true"` para permitir HTTP durante o desenvolvimento.
 > Em produção, use HTTPS.
 
@@ -156,9 +177,13 @@ app/src/main/java/com/example/guesstheanimal/
 ├── ApiClient.java           chamadas HTTP (POST/GET) com log
 ├── ApiConfig.java           endereço do WebService
 └── RecordeManager.java      SharedPreferences (recorde + Top 5)
+app/src/main/res/layout/   telas: inicial, jogador, jogo, histórico e item da lista
 server/
-└── server.js                WebService Node.js (GET/POST /partidas)
+├── server.js                WebService Node.js (GET/POST /partidas)
+└── package.json
 ```
+
+> **Nota:** o nome do pacote (`com.example.guesstheanimal`) e a tag de log (`GuessApi`) mantêm o nome anterior do projeto. O app se chama **Hit the Animal**.
 
 ## 🛠️ Tecnologias
 
