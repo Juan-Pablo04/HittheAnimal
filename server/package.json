@@ -1,0 +1,10 @@
+{
+  "name": "hit-the-animal-api",
+  "version": "1.0.0",
+  "description": "WebService simples (JSON) para o jogo Hit the Animal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

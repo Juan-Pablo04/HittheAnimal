@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="fundo">#260801</color>
+    <color name="fundo2">#9C401B13</color>
+    <color name="fundo3">#6B431C13</color>
+    <color name="fundo4">#6B4B4B4B</color>
+    <color name="fundo5">#6B858383</color>
+    <color name="letras">#8F7E60</color>
+    <color name="botao">#465902</color>
+    <color name="botao2">#465902</color>
+
+    <color name="item_fundo">#3A150C</color>
+    <color name="texto_suave">#D8CBB0</color>
+    <color name="ouro_fundo">#8A6D1A</color>
+    <color name="ouro_borda">#FFD700</color>
+    <color name="prata_fundo">#6B6F76</color>
+    <color name="prata_borda">#C0C0C0</color>
+    <color name="bronze_fundo">#7A4A24</color>
+    <color name="bronze_borda">#CD7F32</color>
+
+</resources>
